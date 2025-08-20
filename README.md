@@ -5,4 +5,4 @@ Each program is found on a folder that indicates the weeks into learning Assembl
 
 Each program will also have its own annotations that state how and/or why things work. Annotation frequency might also decrease on later weeks because some code is bound to repeat, and annotating the same thing every time is redundant.
 
-- To run the programs, I used VSCode and the MASM/TASM extension. With that, I just right-click the screen where the code is written, and click on "Run ASM code".
+- To run the programs, I use VSCode and the MASM/TASM extension. With that, I just right-click the screen where the code is written, and click on "Run ASM code".
