@@ -1,5 +1,5 @@
 # Assembly Programs
-All the programs I have written in Assembly 86x. I wanna document this both as a personal portfolio, but also to have example scripts that other people might find useful to learn the language.
+All the programs I have written in Assembly 86x. I want to document this both as a personal portfolio, but also to have example scripts that other people might find useful to learn the language.
 
 Each program is found on a folder that indicates the weeks into learning Assembly that I was in before making them, so files on earlier weeks tend to be simpler.
 
