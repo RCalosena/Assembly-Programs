@@ -1,0 +1,58 @@
+TITLE IS_NUMBER
+.MODEL SMALL
+; ASKS FOR A KEYBOARD INPUT AND IDENTIFIES IF IT'S A NUMBER OR NOT
+.DATA 
+    MSG DB 'Type one key: $'
+    YES DB 10,13,'Your key is a number.$'
+    NO DB 10,13,'Your key is NOT a number.$'
+.CODE
+    MAIN PROC
+
+        ; GET ACCESS TO VARIABLES IN .DATA (MSG, SIM, NAO)
+        MOV AX,@DATA
+        MOV DS,AX
+
+        ; PRINT (MSG)
+        MOV AH,9
+        LEA DX,MSG
+        INT 21h
+
+        ; READ KEYBOARD INPUT
+        MOV AH,1
+        INT 21h
+
+        ; MOVE RESULT TO BL
+        MOV BL,AL
+
+        ; COMPARE BL WITH 48 (BL - 48)
+        CMP BL,48
+        JB NAN ; (JUMP IF BELOW) IF 48 IS LESS THAN BL, IT'S NOT A NUMBER (48 IS '0' ON THE ASCII TABLE)
+
+        ; COMPARE AGAIN BUT WITH 57 (9 IN THE ASCII TABLE)
+        CMP BL,57        
+        JA NAN ; (JUMP IF ABOVE) IF IT'S GREATER THAN 57 (ASCII) IT'S NOT A NUMBER
+
+        ; PRINT MESSAGE THAT SAYS IT'S A NUMBER (THIS GETS SKIPPED BY "JB" AND "JA" IF THEY ARE TRUE)
+        MOV AH,9
+        LEA DX,YES
+        INT 21h
+
+        ; INCONDITIONAL JUMP TO THE END OF THE SCRIPT (SO IT SKIPS THE "NOT A NUMBER" PRINT)
+        JMP SKIP_TO_END
+
+        ; WHERE JB AND JA GO IF THEY ARE TRUE
+        NAN: ; NAN = NOT A NUMBER
+
+        ; PRINT MESSAGE SAYING THAT IT'S NOT A NUMBER
+        MOV AH,9
+        LEA DX,NO
+        INT 21h
+
+        ; WHERE JMP SKIPS TO
+        SKIP_TO_END:
+
+        ; END PROGRAM
+        MOV AH,4Ch
+        INT 21h
+    MAIN ENDP
+END MAIN
